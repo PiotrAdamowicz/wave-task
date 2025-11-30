@@ -11,7 +11,7 @@ function PokeList() {
     if (isLoading) <p className="text-blue-500">Loading...</p>;
 
     return (
-        <ul className="grid">
+        <ul className="grid grid-cols-3">
             {pokemons?.map((pokemon: PokeListItemType) => (
                 <PokeCard
                     url={pokemon.url}

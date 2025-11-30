@@ -1,4 +1,5 @@
 import { usePokemonQuery } from "@/hooks/usePokemonQuery";
+import PokemnCardTypes from "./PokemnCardTypes";
 
 type PokeCardProps = {
     url: string;
@@ -11,12 +12,19 @@ function PokeCard(props: PokeCardProps) {
 
     if (isLoading) return <div>Loader</div>;
     if (error) <p className="text-red-500">{error.message}</p>;
+
     return (
-        <li>
-            <p>{name}</p>
-            <p>{pokemon && <img src={pokemon.sprites.front_default} />}</p>
-            <p>{error && "No sprite"}</p>
-            {error}
+        <li className="flex flex-col w-full">
+            {pokemon && (
+                <img
+                    className="w-22 h-22 block mx-auto"
+                    src={pokemon.sprites.front_default || ""}
+                />
+            )}
+            <p className="block">{name}</p>
+            <p>{pokemon.order < 10 ? "#00" + pokemon.order : pokemon.order}</p>
+            <PokemnCardTypes types={pokemon?.types} />
+            {error && <p> "No sprite"</p>}
         </li>
     );
 }
