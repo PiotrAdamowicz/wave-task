@@ -1,10 +1,12 @@
-function PokemnCardTypes(props) {
+import type { PokemonPastType } from "@/types/Pokemon";
+
+function PokemnCardTypes(props: PokemonPastType) {
     const { types } = props;
-    console.log(types);
+
     return (
         <div className="flex mx-12 justify-center gap-4">
-            {types.map(({ type, key }) => (
-                <div key={key}>{type.name}</div>
+            {types.map(({ type }) => (
+                <div key={type.name}>{type.name}</div>
             ))}
         </div>
     );
