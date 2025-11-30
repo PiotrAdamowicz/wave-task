@@ -1,27 +1,23 @@
 import {
-    usePokemonQuery,
-    usePokemonSpriteQuery,
+    usePokemonListQuery,
+    type PokeListItemType,
 } from "@/hooks/usePokemonQuery";
-import type { Pokemon } from "@/types/Pokemon";
+import PokeCard from "./PokeCard";
 
 function PokeList() {
-    const { data: pokemons, isLoading, error } = usePokemonQuery("");
-    const { data: sprite } = usePokemonSpriteQuery();
+    const { data: pokemons, isLoading, error } = usePokemonListQuery("");
 
     if (error) <p className="text-red-500">{error.message}</p>;
     if (isLoading) <p className="text-blue-500">Loading...</p>;
 
     return (
         <ul className="grid">
-            {pokemons?.map((pokemon: Pokemon) => (
-                <li>
-                    <p>{pokemon.name}</p>
-                    {sprite ? (
-                        <img src={sprite.sprites.front_default} />
-                    ) : (
-                        "No sprite"
-                    )}
-                </li>
+            {pokemons?.map((pokemon: PokeListItemType) => (
+                <PokeCard
+                    url={pokemon.url}
+                    name={pokemon.name}
+                    key={pokemon.name}
+                />
             ))}
         </ul>
     );
